@@ -206,6 +206,7 @@
         <nav class="aak-blognav" aria-label="Blog navigation">
             <button id="navPosts" class="aak-navbtn on" onclick="showAllPosts()"><i class="fa-solid fa-newspaper"></i><span>Blog Posts</span></button>
             <button id="navFav" class="aak-navbtn" onclick="showFavorites()"><i class="fa-solid fa-heart"></i><span>My Favorites</span></button>
+            <button id="navProgress" class="aak-navbtn" onclick="showProgress()"><i class="fa-solid fa-list-check"></i><span>My Progress</span></button>
             <button id="navWrite" class="aak-navbtn" style="display:none" onclick="openWriteModal()"><i class="fa-solid fa-pen"></i><span>Write</span></button>
         </nav>
 
@@ -259,7 +260,11 @@
                     </div>
 
                     <!-- Sort Dropdown -->
-                    <div class="flex items-center space-x-2 text-xs text-slate-500">
+                    <div class="flex items-center space-x-4 text-xs text-slate-500">
+                        <label class="flex items-center space-x-1.5 cursor-pointer select-none" id="hideCompletedWrap">
+                            <input type="checkbox" id="hideCompletedCheck" onchange="toggleHideCompleted(this)" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                            <span data-i18n="hideCompletedLabel">공부한 컨텐츠 제외</span>
+                        </label>
                         <span data-i18n="sortLabel">정렬:</span>
                         <select id="sortSelect" onchange="renderBlogPosts()" class="bg-white border border-slate-200 text-slate-700 text-xs font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
                             <option value="latest" data-i18n="sortLatest">최신순</option>
@@ -312,7 +317,7 @@
 
             <!-- Article Card Header -->
             <div class="aak-card bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm space-y-6">
-                <div class="space-y-3">
+                <div class="space-y-3 hidden">
                     <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
                         <span id="detailLevel" class="px-2.5 py-0.5 bg-slate-900 text-white rounded-md">초급</span>
                         <span id="detailCategory" class="px-3 py-1 bg-brand-50 text-brand-600 rounded-full border border-brand-100">말하기</span>
@@ -343,10 +348,17 @@
                 </div>
 
                 <!-- Article Rendered Container (Loads Provided HTML) -->
-                <div class="pt-6 border-t border-slate-100">
+                <div class="pt-0 sm:pt-0 border-slate-100">
                     <div id="htmlRenderer" class="prose max-w-none">
                         <!-- Content -->
                     </div>
+                </div>
+
+                <!-- Study Complete Card -->
+                <div class="mt-2 p-6 rounded-2xl bg-indigo-50 border border-indigo-100 text-center space-y-3">
+                    <p class="font-bold text-slate-800" data-i18n="completedTitle">오늘의 학습 완료 하셨나요?</p>
+                    <p class="text-sm text-slate-500" data-i18n="completedSub">완료 버튼을 누르면 나의 학습 기록에 저장됩니다.</p>
+                    <button id="completeBtn" onclick="markPostCompleted()" data-i18n="completeBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-brand-600 transition-all shadow-md active:scale-95 shrink-0">공부 완료! ☑️</button>
                 </div>
 
             </div>
@@ -489,6 +501,7 @@
                 catBusiness: "비즈니스 한국어",
                 catVocab: "단어",
                 catEtc: "기타",
+                hideCompletedLabel: "공부한 컨텐츠 제외",
                 sortLabel: "정렬:",
                 sortLatest: "최신순",
                 sortPopular: "인기순 (조회수)",
@@ -532,6 +545,7 @@
                 catBusiness: "Business Korean",
                 catVocab: "Vocabulary",
                 catEtc: "Others",
+                hideCompletedLabel: "Hide studied content",
                 sortLabel: "Sort:",
                 sortLatest: "Latest",
                 sortPopular: "Popularity",
@@ -575,6 +589,7 @@
                 catBusiness: "Coreano de Negocios",
                 catVocab: "Vocabulario",
                 catEtc: "Otros",
+                hideCompletedLabel: "Ocultar contenido estudiado",
                 sortLabel: "Ordenar:",
                 sortLatest: "Más recientes",
                 sortPopular: "Más populares",
@@ -618,6 +633,7 @@
                 catBusiness: "商务韩语",
                 catVocab: "词汇",
                 catEtc: "其他",
+                hideCompletedLabel: "排除已学内容",
                 sortLabel: "排序:",
                 sortLatest: "最新",
                 sortPopular: "按浏览量",
@@ -661,6 +677,7 @@
                 catBusiness: "ビジネス韓国語",
                 catVocab: "単語",
                 catEtc: "その他",
+                hideCompletedLabel: "学習済みを除外",
                 sortLabel: "並び替え:",
                 sortLatest: "最新順",
                 sortPopular: "人気順",
@@ -704,6 +721,7 @@
                 catBusiness: "Coréen des affaires",
                 catVocab: "Vocabulaire",
                 catEtc: "Autres",
+                hideCompletedLabel: "Masquer le contenu étudié",
                 sortLabel: "Trier par:",
                 sortLatest: "Plus récents",
                 sortPopular: "Plus vus",
@@ -747,6 +765,7 @@
                 catBusiness: "Business-Koreanisch",
                 catVocab: "Wortschatz",
                 catEtc: "Sonstiges",
+                hideCompletedLabel: "Gelernte Inhalte ausblenden",
                 sortLabel: "Sortieren:",
                 sortLatest: "Neueste",
                 sortPopular: "Beliebtheit",
@@ -790,6 +809,7 @@
                 catBusiness: "Biznesowy koreański",
                 catVocab: "Słownictwo",
                 catEtc: "Inne",
+                hideCompletedLabel: "Ukryj przerobione treści",
                 sortLabel: "Sortuj:",
                 sortLatest: "Najnowsze",
                 sortPopular: "Popularność",
@@ -962,7 +982,7 @@
       // ===== 상태 =====
       let currentLang = 'en';
       let posts = [];
-      let user = null, isAdmin = false, usingFallback = false, favMode = false;
+      let user = null, isAdmin = false, usingFallback = false, favMode = false, progressMode = false, hideCompleted = false;
       let userData = { vocab:[], liked:[], completed:[] };
       let currentCategory='ALL', currentLevel='ALL', currentPostId=null, editingId=null;
 
@@ -973,14 +993,14 @@
 
       // ===== i18nx (방문자용 동적 라벨) =====
       const i18nx = {
-        ko:{studyNow:"공부하기 →",views:"조회",completedDone:"공부 완료 됨! ✓",likedToast:"좋아요를 눌렀습니다! ❤️",completedToast:"학습 완료! 축하합니다 🎉",vocabDup:"이미 단어장에 등록되어 있습니다.",vocabAdded:"'%s' 단어장에 저장됨! 📖",speakUnsupported:"음성 합성을 지원하지 않는 브라우저입니다.",favEmptyTitle:"좋아요한 글이 없습니다",favEmptySub:"마음에 드는 글에 ❤️를 눌러보세요.",vocabEmpty:"저장된 단어가 없습니다.",quizCorrect:"🎉 정답입니다! 아주 잘하셨어요!",quizWrong:"❌ 아쉽네요. 다시 한번 생각해보세요!"},
-        en:{studyNow:"Study →",views:"Views",completedDone:"Completed! ✓",likedToast:"Liked! ❤️",completedToast:"Lesson complete! 🎉",vocabDup:"Already in your word list.",vocabAdded:"'%s' saved to your word list! 📖",speakUnsupported:"Your browser does not support speech synthesis.",favEmptyTitle:"No liked posts yet",favEmptySub:"Tap ❤️ on posts you like.",vocabEmpty:"No saved words yet.",quizCorrect:"🎉 Correct! Well done!",quizWrong:"❌ Not quite. Try again!"},
-        es:{studyNow:"Estudiar →",views:"Vistas",completedDone:"¡Completado! ✓",likedToast:"¡Me gusta! ❤️",completedToast:"¡Lección completada! 🎉",vocabDup:"Ya está en tu lista.",vocabAdded:"¡'%s' guardado en tu lista! 📖",speakUnsupported:"Tu navegador no admite síntesis de voz.",favEmptyTitle:"Aún no hay favoritos",favEmptySub:"Pulsa ❤️ en los artículos que te gusten.",vocabEmpty:"No hay palabras guardadas.",quizCorrect:"🎉 ¡Correcto! ¡Muy bien!",quizWrong:"❌ Casi. ¡Inténtalo de nuevo!"},
-        zh:{studyNow:"开始学习 →",views:"浏览",completedDone:"已完成! ✓",likedToast:"已点赞! ❤️",completedToast:"学习完成！🎉",vocabDup:"已在生词本中。",vocabAdded:"'%s' 已保存到生词本! 📖",speakUnsupported:"您的浏览器不支持语音合成。",favEmptyTitle:"还没有点赞的文章",favEmptySub:"在喜欢的文章上点 ❤️。",vocabEmpty:"还没有保存的生词。",quizCorrect:"🎉 回答正确！做得好！",quizWrong:"❌ 不对哦，再想想！"},
-        ja:{studyNow:"勉強する →",views:"閲覧",completedDone:"学習完了! ✓",likedToast:"いいね! ❤️",completedToast:"学習完了！🎉",vocabDup:"すでに単語帳にあります。",vocabAdded:"'%s' を単語帳に保存しました! 📖",speakUnsupported:"このブラウザは音声合成に対応していません。",favEmptyTitle:"いいねした記事がありません",favEmptySub:"気に入った記事に ❤️ を押しましょう。",vocabEmpty:"保存した単語がありません。",quizCorrect:"🎉 正解です！よくできました！",quizWrong:"❌ 惜しい！もう一度考えてみて！"},
-        fr:{studyNow:"Étudier →",views:"Vues",completedDone:"Terminé ! ✓",likedToast:"J'aime ! ❤️",completedToast:"Leçon terminée ! 🎉",vocabDup:"Déjà dans votre liste.",vocabAdded:"« %s » enregistré ! 📖",speakUnsupported:"Votre navigateur ne prend pas en charge la synthèse vocale.",favEmptyTitle:"Aucun article aimé",favEmptySub:"Appuyez sur ❤️ sur vos articles préférés.",vocabEmpty:"Aucun mot enregistré.",quizCorrect:"🎉 Correct ! Bravo !",quizWrong:"❌ Presque ! Réessayez !"},
-        de:{studyNow:"Lernen →",views:"Aufrufe",completedDone:"Abgeschlossen! ✓",likedToast:"Gefällt mir! ❤️",completedToast:"Lektion abgeschlossen! 🎉",vocabDup:"Bereits in der Wortliste.",vocabAdded:"\u201e%s\u201c gespeichert! 📖",speakUnsupported:"Ihr Browser unterstützt keine Sprachsynthese.",favEmptyTitle:"Noch keine Favoriten",favEmptySub:"Tippe auf ❤️ bei Beiträgen, die dir gefallen.",vocabEmpty:"Keine gespeicherten Wörter.",quizCorrect:"🎉 Richtig! Gut gemacht!",quizWrong:"❌ Fast! Versuch es nochmal!"},
-        pl:{studyNow:"Ucz się →",views:"Wyświetlenia",completedDone:"Ukończono! ✓",likedToast:"Polubiono! ❤️",completedToast:"Lekcja ukończona! 🎉",vocabDup:"Już na liście słówek.",vocabAdded:"Zapisano \u201e%s\u201d! 📖",speakUnsupported:"Twoja przeglądarka nie obsługuje syntezy mowy.",favEmptyTitle:"Brak polubionych wpisów",favEmptySub:"Kliknij ❤️ przy wpisach, które lubisz.",vocabEmpty:"Brak zapisanych słówek.",quizCorrect:"🎉 Poprawnie! Świetnie!",quizWrong:"❌ Prawie! Spróbuj ponownie!"}
+        ko:{studyNow:"공부하기 →",views:"조회",completedDone:"공부 완료 됨! ✓",likedToast:"좋아요를 눌렀습니다! ❤️",completedToast:"학습 완료! 축하합니다 🎉",vocabDup:"이미 단어장에 등록되어 있습니다.",vocabAdded:"'%s' 단어장에 저장됨! 📖",speakUnsupported:"음성 합성을 지원하지 않는 브라우저입니다.",favEmptyTitle:"좋아요한 글이 없습니다",favEmptySub:"마음에 드는 글에 ❤️를 눌러보세요.",progressEmptyTitle:"아직 공부한 글이 없습니다",progressEmptySub:"글을 읽고 '공부 완료' 버튼을 눌러보세요.",vocabEmpty:"저장된 단어가 없습니다.",quizCorrect:"🎉 정답입니다! 아주 잘하셨어요!",quizWrong:"❌ 아쉽네요. 다시 한번 생각해보세요!"},
+        en:{studyNow:"Study →",views:"Views",completedDone:"Completed! ✓",likedToast:"Liked! ❤️",completedToast:"Lesson complete! 🎉",vocabDup:"Already in your word list.",vocabAdded:"'%s' saved to your word list! 📖",speakUnsupported:"Your browser does not support speech synthesis.",favEmptyTitle:"No liked posts yet",favEmptySub:"Tap ❤️ on posts you like.",progressEmptyTitle:"No studied posts yet",progressEmptySub:"Read a post and tap 'Lesson Complete' to track it here.",vocabEmpty:"No saved words yet.",quizCorrect:"🎉 Correct! Well done!",quizWrong:"❌ Not quite. Try again!"},
+        es:{studyNow:"Estudiar →",views:"Vistas",completedDone:"¡Completado! ✓",likedToast:"¡Me gusta! ❤️",completedToast:"¡Lección completada! 🎉",vocabDup:"Ya está en tu lista.",vocabAdded:"¡'%s' guardado en tu lista! 📖",speakUnsupported:"Tu navegador no admite síntesis de voz.",favEmptyTitle:"Aún no hay favoritos",favEmptySub:"Pulsa ❤️ en los artículos que te gusten.",progressEmptyTitle:"Aún no hay artículos estudiados",progressEmptySub:"Lee un artículo y pulsa 'Lección completada' para guardarlo aquí.",vocabEmpty:"No hay palabras guardadas.",quizCorrect:"🎉 ¡Correcto! ¡Muy bien!",quizWrong:"❌ Casi. ¡Inténtalo de nuevo!"},
+        zh:{studyNow:"开始学习 →",views:"浏览",completedDone:"已完成! ✓",likedToast:"已点赞! ❤️",completedToast:"学习完成！🎉",vocabDup:"已在生词本中。",vocabAdded:"'%s' 已保存到生词本! 📖",speakUnsupported:"您的浏览器不支持语音合成。",favEmptyTitle:"还没有点赞的文章",favEmptySub:"在喜欢的文章上点 ❤️。",progressEmptyTitle:"还没有学习过的文章",progressEmptySub:"阅读文章后点击「完成学习」即可记录在此。",vocabEmpty:"还没有保存的生词。",quizCorrect:"🎉 回答正确！做得好！",quizWrong:"❌ 不对哦，再想想！"},
+        ja:{studyNow:"勉強する →",views:"閲覧",completedDone:"学習完了! ✓",likedToast:"いいね! ❤️",completedToast:"学習完了！🎉",vocabDup:"すでに単語帳にあります。",vocabAdded:"'%s' を単語帳に保存しました! 📖",speakUnsupported:"このブラウザは音声合成に対応していません。",favEmptyTitle:"いいねした記事がありません",favEmptySub:"気に入った記事に ❤️ を押しましょう。",progressEmptyTitle:"まだ学習した記事がありません",progressEmptySub:"記事を読んで「学習完了」ボタンを押すと記録されます。",vocabEmpty:"保存した単語がありません。",quizCorrect:"🎉 正解です！よくできました！",quizWrong:"❌ 惜しい！もう一度考えてみて！"},
+        fr:{studyNow:"Étudier →",views:"Vues",completedDone:"Terminé ! ✓",likedToast:"J'aime ! ❤️",completedToast:"Leçon terminée ! 🎉",vocabDup:"Déjà dans votre liste.",vocabAdded:"« %s » enregistré ! 📖",speakUnsupported:"Votre navigateur ne prend pas en charge la synthèse vocale.",favEmptyTitle:"Aucun article aimé",favEmptySub:"Appuyez sur ❤️ sur vos articles préférés.",progressEmptyTitle:"Aucun article étudié pour l'instant",progressEmptySub:"Lisez un article et cliquez sur « Leçon terminée » pour le suivre ici.",vocabEmpty:"Aucun mot enregistré.",quizCorrect:"🎉 Correct ! Bravo !",quizWrong:"❌ Presque ! Réessayez !"},
+        de:{studyNow:"Lernen →",views:"Aufrufe",completedDone:"Abgeschlossen! ✓",likedToast:"Gefällt mir! ❤️",completedToast:"Lektion abgeschlossen! 🎉",vocabDup:"Bereits in der Wortliste.",vocabAdded:"\u201e%s\u201c gespeichert! 📖",speakUnsupported:"Ihr Browser unterstützt keine Sprachsynthese.",favEmptyTitle:"Noch keine Favoriten",favEmptySub:"Tippe auf ❤️ bei Beiträgen, die dir gefallen.",progressEmptyTitle:"Noch keine gelernten Beiträge",progressEmptySub:"Lies einen Beitrag und tippe auf 'Lektion abgeschlossen', um ihn hier zu speichern.",vocabEmpty:"Keine gespeicherten Wörter.",quizCorrect:"🎉 Richtig! Gut gemacht!",quizWrong:"❌ Fast! Versuch es nochmal!"},
+        pl:{studyNow:"Ucz się →",views:"Wyświetlenia",completedDone:"Ukończono! ✓",likedToast:"Polubiono! ❤️",completedToast:"Lekcja ukończona! 🎉",vocabDup:"Już na liście słówek.",vocabAdded:"Zapisano \u201e%s\u201d! 📖",speakUnsupported:"Twoja przeglądarka nie obsługuje syntezy mowy.",favEmptyTitle:"Brak polubionych wpisów",favEmptySub:"Kliknij ❤️ przy wpisach, które lubisz.",progressEmptyTitle:"Brak jeszcze przerobionych wpisów",progressEmptySub:"Przeczytaj wpis i kliknij 'Lekcja ukończona', aby zapisać go tutaj.",vocabEmpty:"Brak zapisanych słówek.",quizCorrect:"🎉 Poprawnie! Świetnie!",quizWrong:"❌ Prawie! Spróbuj ponownie!"}
       };
       function tx(k){ const d=i18nx[currentLang]||i18nx.en; return d[k]||i18nx.en[k]||k; }
 
@@ -1051,12 +1071,13 @@
         const ls=document.getElementById('loadingState'); if(ls)ls.classList.add('hidden');
         const searchVal=(document.getElementById('searchInput').value||'').toLowerCase();
         const sortVal=document.getElementById('sortSelect').value;
-        let base = favMode ? posts.filter(p=>userData.liked.includes(p.id)) : posts;
+        let base = progressMode ? posts.filter(p=>userData.completed.includes(p.id)) : (favMode ? posts.filter(p=>userData.liked.includes(p.id)) : posts);
         let filtered=base.filter(post=>{
           const matchLevel=(currentLevel==='ALL')||(post.level===currentLevel);
           const matchCat=(currentCategory==='ALL')||(post.category===currentCategory);
           const matchSearch=(post.title||'').toLowerCase().includes(searchVal)||(post.summary||'').toLowerCase().includes(searchVal);
-          return matchLevel&&matchCat&&matchSearch;
+          const matchHide=(!hideCompleted||progressMode)||(!userData.completed.includes(post.id));
+          return matchLevel&&matchCat&&matchSearch&&matchHide;
         });
         if(sortVal==='popular') filtered.sort((a,b)=>(b.views||0)-(a.views||0));
         else if(sortVal==='likes') filtered.sort((a,b)=>(b.likes||0)-(a.likes||0));
@@ -1064,7 +1085,8 @@
         if(filtered.length===0){
           emptyState.classList.remove('hidden');
           const t=emptyState.querySelector('h3'), s=emptyState.querySelector('p');
-          if(favMode){ if(t)t.textContent=tx('favEmptyTitle'); if(s)s.textContent=tx('favEmptySub'); }
+          if(progressMode){ if(t)t.textContent=tx('progressEmptyTitle'); if(s)s.textContent=tx('progressEmptySub'); }
+          else if(favMode){ if(t)t.textContent=tx('favEmptyTitle'); if(s)s.textContent=tx('favEmptySub'); }
           else{ const d=i18n[currentLang]||i18n.en; if(t)t.textContent=d.noResultTitle; if(s)s.textContent=d.noResultSub; }
           return;
         }
@@ -1072,10 +1094,11 @@
         filtered.forEach(post=>{
           const isLiked=userData.liked.includes(post.id);
           let lb="bg-amber-50 text-amber-700 border border-amber-200";
-          if(post.level==="중급") lb="bg-stone-100 text-stone-700 border border-stone-300";
-          if(post.level==="고급") lb="bg-orange-100 text-orange-800 border border-orange-300";
+          let cardBg="#eef6f0", cardBorder="#cdeada"; // Beginner: pastel green
+          if(post.level==="중급"){ lb="bg-stone-100 text-stone-700 border border-stone-300"; cardBg="#eef3fc"; cardBorder="#cfe0f7"; } // Intermediate: pastel blue
+          if(post.level==="고급"){ lb="bg-orange-100 text-orange-800 border border-orange-300"; cardBg="#f1eff6"; cardBorder="#dcd7e8"; } // Advanced: pastel slate-lavender
           grid.innerHTML += `
-            <div class="aak-card group rounded-3xl border border-slate-200/80 p-6 flex flex-col justify-between hover:shadow-xl hover:border-brand-500/30 transition-all duration-300 relative overflow-hidden" style="background:#faf8f5">
+            <div class="aak-card group rounded-3xl border p-6 flex flex-col justify-between hover:shadow-xl hover:border-brand-500/30 transition-all duration-300 relative overflow-hidden" style="background:${cardBg};border-color:${cardBorder}">
               <a href="${BASE_URL}?id=${post.id}" onclick="openPostDetail('${post.id}');return false;" class="cursor-pointer block">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center space-x-1.5">
@@ -1130,7 +1153,7 @@
         host.innerHTML='';
         const f=document.createElement('iframe');
         f.className='aak-ph-frame';
-        f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups');
+        f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms allow-modals');
         f.setAttribute('referrerpolicy','no-referrer');
         f.srcdoc=buildSrcdoc(post.htmlContent);
         host.appendChild(f);
@@ -1230,9 +1253,11 @@
       window.addEventListener('popstate', ()=>routeFromUrl());
 
       // ===== Blog 내비 (Blog Posts / My Favorites) =====
-      function updateNav(){ const a=document.getElementById('navPosts'),b=document.getElementById('navFav'); if(a)a.classList.toggle('on',!favMode); if(b)b.classList.toggle('on',favMode); }
-      function showAllPosts(){ favMode=false; currentPostId=null; updateNav(); document.getElementById('detailView').classList.add('hidden'); document.getElementById('listView').classList.remove('hidden'); const _n=document.querySelector('.aak-blognav'); if(_n)_n.style.display=''; document.body.classList.add('aak-haspad'); const _m=document.getElementById('aakMain'); if(_m){_m.classList.remove('study-mode');_m.classList.add('list-mode');_m.style.paddingLeft='';_m.style.paddingRight='';} clearPostMeta(); history.pushState({},'',location.pathname+qWithout()); renderBlogPosts(); window.scrollTo({top:0,behavior:'smooth'}); }
-      function showFavorites(){ favMode=true; currentPostId=null; updateNav(); document.getElementById('detailView').classList.add('hidden'); document.getElementById('listView').classList.remove('hidden'); const _n=document.querySelector('.aak-blognav'); if(_n)_n.style.display=''; document.body.classList.add('aak-haspad'); const _m=document.getElementById('aakMain'); if(_m){_m.classList.remove('study-mode');_m.classList.add('list-mode');_m.style.paddingLeft='';_m.style.paddingRight='';} clearPostMeta(); renderBlogPosts(); window.scrollTo({top:0,behavior:'smooth'}); }
+      function updateNav(){ const a=document.getElementById('navPosts'),b=document.getElementById('navFav'),p=document.getElementById('navProgress'); if(a)a.classList.toggle('on',!favMode&&!progressMode); if(b)b.classList.toggle('on',favMode); if(p)p.classList.toggle('on',progressMode); }
+      function showAllPosts(){ favMode=false; progressMode=false; currentPostId=null; updateNav(); document.getElementById('detailView').classList.add('hidden'); document.getElementById('listView').classList.remove('hidden'); const _n=document.querySelector('.aak-blognav'); if(_n)_n.style.display=''; document.body.classList.add('aak-haspad'); const _m=document.getElementById('aakMain'); if(_m){_m.classList.remove('study-mode');_m.classList.add('list-mode');_m.style.paddingLeft='';_m.style.paddingRight='';} clearPostMeta(); history.pushState({},'',location.pathname+qWithout()); renderBlogPosts(); window.scrollTo({top:0,behavior:'smooth'}); }
+      function showFavorites(){ favMode=true; progressMode=false; currentPostId=null; updateNav(); document.getElementById('detailView').classList.add('hidden'); document.getElementById('listView').classList.remove('hidden'); const _n=document.querySelector('.aak-blognav'); if(_n)_n.style.display=''; document.body.classList.add('aak-haspad'); const _m=document.getElementById('aakMain'); if(_m){_m.classList.remove('study-mode');_m.classList.add('list-mode');_m.style.paddingLeft='';_m.style.paddingRight='';} clearPostMeta(); renderBlogPosts(); window.scrollTo({top:0,behavior:'smooth'}); }
+      function showProgress(){ progressMode=true; favMode=false; currentPostId=null; updateNav(); document.getElementById('detailView').classList.add('hidden'); document.getElementById('listView').classList.remove('hidden'); const _n=document.querySelector('.aak-blognav'); if(_n)_n.style.display=''; document.body.classList.add('aak-haspad'); const _m=document.getElementById('aakMain'); if(_m){_m.classList.remove('study-mode');_m.classList.add('list-mode');_m.style.paddingLeft='';_m.style.paddingRight='';} clearPostMeta(); renderBlogPosts(); window.scrollTo({top:0,behavior:'smooth'}); }
+      function toggleHideCompleted(el){ hideCompleted=!!el.checked; renderBlogPosts(); }
 
       // ===== 좋아요 (로그인 없이도 가능) =====
       function updateLikeBtnUI(){
@@ -1397,7 +1422,7 @@
       }
 
       // ===== 전역 노출 =====
-      Object.assign(window,{showListView,changeLanguage,filterPosts,syncMobileSearch,openWriteModal,closeWriteModal,saveNewPost,filterLevel,filterCategory,renderBlogPosts,openPostDetail,likeCurrentPost,readAloudTitleAndSummary,markPostCompleted,toggleCardLike,speakText,checkQuizAnswer,updateCharCount,editCurrentPost,deleteCurrentPost,showAllPosts,showFavorites,handleHtmlFileSelect,handleHtmlFileDrop});
+      Object.assign(window,{showListView,changeLanguage,filterPosts,syncMobileSearch,openWriteModal,closeWriteModal,saveNewPost,filterLevel,filterCategory,renderBlogPosts,openPostDetail,likeCurrentPost,readAloudTitleAndSummary,markPostCompleted,toggleCardLike,speakText,checkQuizAnswer,updateCharCount,editCurrentPost,deleteCurrentPost,showAllPosts,showFavorites,showProgress,toggleHideCompleted,handleHtmlFileSelect,handleHtmlFileDrop});
 
       // ===== 초기 언어 =====
       (function initLang(){
