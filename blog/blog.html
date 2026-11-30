@@ -1093,30 +1093,45 @@
         emptyState.classList.add('hidden');
         filtered.forEach(post=>{
           const isLiked=userData.liked.includes(post.id);
-          let lb="bg-amber-50 text-amber-700 border border-amber-200";
-          let cardBg="#eef6f0", cardBorder="#cdeada"; // Beginner: pastel green
-          if(post.level==="중급"){ lb="bg-stone-100 text-stone-700 border border-stone-300"; cardBg="#eef3fc"; cardBorder="#cfe0f7"; } // Intermediate: pastel blue
-          if(post.level==="고급"){ lb="bg-orange-100 text-orange-800 border border-orange-300"; cardBg="#f1eff6"; cardBorder="#dcd7e8"; } // Advanced: pastel slate-lavender
+          // ===== 애플 스타일 레벨 팔레트 (B안: 진한 파스텔 전체 배경) =====
+          const isDark = post.level==="고급";
+          let cardBg="#d7f0e0", badgeText="#1d6e42"; // Beginner: 세이지 그린
+          if(post.level==="중급"){ cardBg="#d9e8fb"; badgeText="#0a52c4"; } // Intermediate: 스카이 블루
+          if(isDark){ cardBg="#2c2c2e"; badgeText="#ffffff"; } // Advanced: 다크 그래파이트
+          const lb = isDark
+            ? "background:rgba(255,255,255,.14);color:#ffffff"
+            : `background:rgba(255,255,255,.55);color:${badgeText}`;
+          const catLb = isDark
+            ? "background:rgba(255,255,255,.08);color:rgba(255,255,255,.85)"
+            : "background:rgba(255,255,255,.4);color:#3a3a3c";
+          const titleColor = isDark ? "#ffffff" : "#1d1d1f";
+          const summaryColor = isDark ? "rgba(255,255,255,.72)" : "rgba(29,29,31,.62)";
+          const viewsColor = isDark ? "rgba(255,255,255,.6)" : "rgba(29,29,31,.45)";
+          const dividerColor = isDark ? "rgba(255,255,255,.14)" : "rgba(29,29,31,.1)";
+          const likeBg = isDark
+            ? (isLiked?'background:rgba(244,63,94,.22);color:#fda4af':'background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)')
+            : (isLiked?'background:rgba(244,63,94,.12);color:#e11d48':'background:rgba(255,255,255,.5);color:rgba(29,29,31,.55)');
+          const studyColor = isDark ? "#7dd3fc" : "#0a52c4";
           grid.innerHTML += `
-            <div class="aak-card group rounded-3xl border p-6 flex flex-col justify-between hover:shadow-xl hover:border-brand-500/30 transition-all duration-300 relative overflow-hidden" style="background:${cardBg};border-color:${cardBorder}">
+            <div class="aak-card group rounded-3xl p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 relative overflow-hidden" style="background:${cardBg}">
               <a href="${BASE_URL}?id=${post.id}" onclick="openPostDetail('${post.id}');return false;" class="cursor-pointer block">
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center space-x-1.5">
-                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${lb}">${translateLabel(post.level)}</span>
-                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${translateLabel(post.category)}</span>
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold" style="${lb}">${translateLabel(post.level)}</span>
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold" style="${catLb}">${translateLabel(post.category)}</span>
                   </div>
-                  <div class="text-xs text-slate-400"><span><i class="fa-regular fa-eye"></i> ${post.views||0}</span></div>
+                  <div class="text-xs" style="color:${viewsColor}"><span><i class="fa-regular fa-eye"></i> ${post.views||0}</span></div>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-brand-600 transition-colors leading-snug line-clamp-2 mb-2">${post.title}</h3>
-                <p class="text-xs sm:text-sm text-slate-500 line-clamp-3 leading-relaxed mb-4">${post.summary}</p>
+                <h3 class="text-lg font-extrabold group-hover:opacity-80 transition-opacity leading-snug line-clamp-2 mb-2" style="color:${titleColor}">${post.title}</h3>
+                <p class="text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4" style="color:${summaryColor}">${post.summary}</p>
               </a>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <button onclick="toggleCardLike(event,'${post.id}')" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full border transition-all ${isLiked?'bg-rose-50 border-rose-200 text-rose-600':'bg-slate-50 border-slate-200 text-slate-500 hover:bg-rose-50 hover:text-rose-500'}">
+              <div class="pt-4 flex items-center justify-between text-xs" style="border-top:1px solid ${dividerColor}">
+                <button onclick="toggleCardLike(event,'${post.id}')" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full transition-all" style="${likeBg}">
                   <i class="${isLiked?'fa-solid':'fa-regular'} fa-heart text-xs"></i><span class="font-bold">${post.likes||0}</span>
                 </button>
                 <a href="${BASE_URL}?id=${post.id}" onclick="openPostDetail('${post.id}');return false;" class="cursor-pointer flex items-center space-x-2">
-                  ${userData.completed.includes(post.id)?'<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check"></i></span>':''}
-                  <span class="font-bold text-brand-600 group-hover:translate-x-1 transition-transform">${tx('studyNow')}</span>
+                  ${userData.completed.includes(post.id)?'<span class="text-emerald-500 font-bold"><i class="fa-solid fa-circle-check"></i></span>':''}
+                  <span class="font-bold group-hover:translate-x-1 transition-transform" style="color:${studyColor}">${tx('studyNow')}</span>
                 </a>
               </div>
             </div>`;
@@ -1153,7 +1168,7 @@
         host.innerHTML='';
         const f=document.createElement('iframe');
         f.className='aak-ph-frame';
-        f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms allow-modals');
+        f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-forms allow-modals');
         f.setAttribute('referrerpolicy','no-referrer');
         f.srcdoc=buildSrcdoc(post.htmlContent);
         host.appendChild(f);
